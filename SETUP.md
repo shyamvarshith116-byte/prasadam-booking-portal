@@ -11,7 +11,7 @@
 1. In your Google Account, enable **2-Step Verification** and generate an **App Password** for Mail.
 2. In Supabase Dashboard → **Authentication → Providers → Email**:
    - Enable **Confirm email**.
-   - Under **Email Templates → Confirm signup**, include `{{ .Token }}` so Supabase sends the 6-digit OTP code.
+   - Under **Email Templates → Confirm signup** and **Email Templates → Reset Password**, include `{{ .Token }}` so Supabase sends the 6-digit OTP code.
 3. In Supabase Dashboard → **Project Settings → Authentication → SMTP Settings**:
    - Enable **Custom SMTP**.
    - Host: `smtp.gmail.com`, Port: `465` (or `587`), Username: your Gmail address, Password: your Gmail App Password.
