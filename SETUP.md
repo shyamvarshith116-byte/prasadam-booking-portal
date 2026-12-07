@@ -38,4 +38,4 @@ Copy `.env.example` to `.env.local` and fill in:
 ## 5. Vercel Deployment
 1. Push the repository to GitHub/GitLab/Bitbucket and import it into Vercel.
 2. Add all environment variables from `.env.example` in Vercel Project Settings.
-3. `vercel.json` automatically configures the `/api/cron/process-missed-slots` cron job every 15 minutes.
+3. `vercel.json` configures the `/api/cron/process-missed-slots` cron job daily (`0 0 * * *`) to stay compatible with Vercel's Hobby plan. (On Vercel Pro, you can change the schedule back to `*/15 * * * *`, or trigger the endpoint every 15 minutes from an external scheduler with `Authorization: Bearer <CRON_SECRET>`.)
