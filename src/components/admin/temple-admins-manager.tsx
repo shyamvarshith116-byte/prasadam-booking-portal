@@ -7,6 +7,7 @@ import { KeyRound, Plus, Shield } from "lucide-react";
 import type { Temple, TempleAdmin } from "@/types/database";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
@@ -233,7 +234,7 @@ export function TempleAdminsManager({
           </div>
           <div className="space-y-1.5">
             <Label>Initial Password</Label>
-            <Input name="password" type="password" minLength={8} required />
+            <PasswordInput name="password" minLength={8} required />
           </div>
           <div className="space-y-1.5">
             <Label>Assign Temple</Label>

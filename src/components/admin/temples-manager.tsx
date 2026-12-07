@@ -11,6 +11,7 @@ import type { z } from "zod";
 import type { Temple } from "@/types/database";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
@@ -385,7 +386,7 @@ export function TemplesManager({ initialTemples }: { initialTemples: Temple[] })
               </div>
               <div className="space-y-1.5">
                 <Label>Initial Password</Label>
-                <Input type="password" placeholder="Min 8 characters" {...form.register("adminPassword")} />
+                <PasswordInput placeholder="Min 8 characters" {...form.register("adminPassword")} />
                 {form.formState.errors.adminPassword && (
                   <p className="text-xs text-destructive">
                     {form.formState.errors.adminPassword.message}

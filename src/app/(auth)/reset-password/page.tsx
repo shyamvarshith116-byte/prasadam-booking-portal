@@ -10,7 +10,7 @@ import { createClient } from "@/lib/supabase/client";
 import { resetPasswordSchema } from "@/lib/validations";
 import type { z } from "zod";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -59,15 +59,11 @@ export default function ResetPasswordPage() {
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="password">New Password</Label>
-              <div className="relative">
-                <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                <Input
-                  id="password"
-                  type="password"
-                  className="pl-9"
-                  {...register("password")}
-                />
-              </div>
+              <PasswordInput
+                id="password"
+                startIcon={<Lock className="h-4 w-4" />}
+                {...register("password")}
+              />
               {errors.password && (
                 <p className="text-xs text-destructive">{errors.password.message}</p>
               )}
@@ -75,15 +71,11 @@ export default function ResetPasswordPage() {
 
             <div className="space-y-2">
               <Label htmlFor="confirmPassword">Confirm Password</Label>
-              <div className="relative">
-                <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                <Input
-                  id="confirmPassword"
-                  type="password"
-                  className="pl-9"
-                  {...register("confirmPassword")}
-                />
-              </div>
+              <PasswordInput
+                id="confirmPassword"
+                startIcon={<Lock className="h-4 w-4" />}
+                {...register("confirmPassword")}
+              />
               {errors.confirmPassword && (
                 <p className="text-xs text-destructive">{errors.confirmPassword.message}</p>
               )}
